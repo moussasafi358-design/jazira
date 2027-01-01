@@ -2,14 +2,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jazira</title>
-<body style="margin:0;overflow:hidden">
+<style>
+body{margin:0;overflow:hidden}
+.u{position:fixed;color:#fff;font:20px sans-serif;background:#0006;border-radius:12px;padding:8px}
+.r{right:8px;width:30px;text-align:center}
+.s{display:inline-block;vertical-align:top;width:44px;height:44px;line-height:44px;border:1px solid #fff6;text-align:center;font-size:26px}
+</style>
 <canvas id="c" style="display:block;touch-action:none"></canvas>
+<div class="u" style="left:8px;top:70px">➕100 ⚡99 🍎89 💧86</div>
+<div class="u r" style="top:10px">⚙️</div>
+<div class="u r" style="top:70px">🎒</div>
+<div class="u r" style="top:130px">🗺️</div>
+<div id="hand" class="u" style="left:16px;bottom:80px;border-radius:50%;font-size:34px;padding:14px">✋</div>
+<div class="u" style="left:50%;bottom:8px;transform:translateX(-50%);white-space:nowrap;padding:4px"><span class="s">🔪</span><span class="s">🪓</span><span class="s"></span><span class="s"></span><span class="s"></span></div>
 <script>
 const x=c.getContext('2d');
 let W=c.width=innerWidth,H=c.height=innerHeight;
 let px=W/2,py=H/2,tx=px,ty=py,wood=0;
 const trees=[[.3,.3],[.68,.35],[.35,.68],[.65,.72],[.5,.22]].map(p=>({x:p[0]*W,y:p[1]*H,back:0}));
 c.onpointerdown=e=>{tx=e.clientX;ty=e.clientY};
+hand.onclick=()=>{
+  const now=Date.now();
+  const t=trees.find(t=>now>t.back&&Math.hypot(px-t.x,py-t.y)<50);
+  if(t){wood++;t.back=now+8000}
+};
 function oval(color,a,b){x.fillStyle=color;x.beginPath();x.ellipse(W/2,H/2,W*a,H*b,0,0,7);x.fill()}
 function loop(){
   px+=(tx-px)*0.05;py+=(ty-py)*0.05;
@@ -18,26 +34,10 @@ function loop(){
   oval('#6ab04c',0.38,0.34);
   x.font='40px sans-serif';x.textAlign='center';
   const now=Date.now();
-  for(const t of trees){
-    if(now>t.back){
-      x.fillText('🌴',t.x,t.y);
-      if(Math.hypot(px-t.x,py-t.y)<30){wood++;t.back=now+8000}
-    } else x.fillText('🌱',t.x,t.y);
-  }
+  for(const t of trees) x.fillText(now>t.back?'🌴':'🌱',t.x,t.y);
   x.fillText('🧍',px,py);
   x.fillStyle='white';x.fillText('🪵 '+wood,60,50);
   requestAnimationFrame(loop);
 }
 loop();
 </script>
-<style>
-.u{position:fixed;color:#fff;font:20px sans-serif;background:#0006;border-radius:12px;padding:8px}
-.r{right:8px;width:30px;text-align:center}
-.s{display:inline-block;width:44px;height:44px;line-height:44px;border:1px solid #fff6;text-align:center;font-size:26px}
-</style>
-<div class="u" style="left:8px;top:70px">➕100 ⚡99 🍎89 💧86</div>
-<div class="u r" style="top:10px">⚙️</div>
-<div class="u r" style="top:70px">🎒</div>
-<div class="u r" style="top:130px">🗺️</div>
-<div class="u" style="left:16px;bottom:80px;border-radius:50%;font-size:34px;padding:14px">✋</div>
-<div class="u" style="left:50%;bottom:8px;transform:translateX(-50%);white-space:nowrap;padding:4px"><span class="s">🔪</span><span class="s">🪓</span><span class="s"></span><span class="s"></span><span class="s"></span></div>
