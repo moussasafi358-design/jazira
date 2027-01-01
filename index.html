@@ -1,1 +1,23 @@
-
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jazira</title>
+<body style="margin:0;overflow:hidden">
+<canvas id="c" style="display:block;touch-action:none"></canvas>
+<script>
+const x=c.getContext('2d');
+let W=c.width=innerWidth,H=c.height=innerHeight;
+let px=W/2,py=H/2,tx=px,ty=py;
+c.onpointerdown=e=>{tx=e.clientX;ty=e.clientY};
+function oval(color,a,b){x.fillStyle=color;x.beginPath();x.ellipse(W/2,H/2,W*a,H*b,0,0,7);x.fill()}
+function loop(){
+  px+=(tx-px)*0.05;py+=(ty-py)*0.05;
+  x.fillStyle='#167d8d';x.fillRect(0,0,W,H);
+  oval('#f2d59b',0.45,0.4);
+  oval('#6ab04c',0.38,0.34);
+  x.font='36px sans-serif';x.textAlign='center';
+  x.fillText('🧍',px,py);
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
